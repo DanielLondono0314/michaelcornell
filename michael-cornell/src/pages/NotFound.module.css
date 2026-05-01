@@ -1,0 +1,124 @@
+.page {
+  background: var(--cream);
+  min-height: 100vh;
+  padding: 10rem 0 8rem;
+  display: flex;
+  align-items: center;
+}
+
+.inner {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.code {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(8rem, 18vw, 16rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin: 1.5rem 0 1.5rem;
+  color: var(--ink);
+}
+.title em { font-style: italic; color: var(--ink-mid); font-weight: 400; }
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--ink-mid);
+  max-width: 600px;
+  margin: 0 auto 3.5rem;
+  line-height: 1.7;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  text-align: left;
+  margin-bottom: 3rem;
+}
+
+.linkCard {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 2rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.linkCard:hover {
+  background: var(--white);
+}
+.linkCard:hover .linkArrow {
+  transform: translateX(4px);
+  color: var(--gold);
+}
+
+.linkN {
+  grid-row: 1 / span 2;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.linkTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  font-weight: 500;
+  align-self: end;
+}
+
+.linkArrow {
+  grid-row: 1 / span 2;
+  font-size: 1.2rem;
+  color: var(--ink-light);
+  transition: all 0.3s ease;
+}
+
+.linkDesc {
+  grid-column: 2;
+  color: var(--ink-mid);
+  font-size: 0.9rem;
+}
+
+.btnHome {
+  display: inline-block;
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.4rem;
+  transition: all 0.25s ease;
+}
+.btnHome:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .page { padding: 7rem 0 5rem; }
+  .links { grid-template-columns: 1fr; }
+  .linkCard { padding: 1.5rem; }
+}

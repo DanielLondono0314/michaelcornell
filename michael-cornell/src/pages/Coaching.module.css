@@ -1,0 +1,167 @@
+.fadeIn { opacity: 0; transform: translateY(18px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fadeIn.visible { opacity: 1; transform: translateY(0); }
+
+.btnDark {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--ink); color: var(--cream);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.9rem 2rem; transition: background var(--transition); text-decoration: none;
+}
+.btnDark:hover { background: var(--ink-mid); color: var(--cream); }
+
+.btnOutline {
+  display: inline-flex; align-items: center;
+  background: transparent; color: var(--ink);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--ink);
+  transition: color var(--transition); text-decoration: none;
+}
+.btnOutline:hover { color: var(--ink-mid); }
+
+.page { padding-top: 5.5rem; background: var(--cream); }
+.check { color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 5rem 0 6rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--cream);
+}
+.heroEyebrow { margin-bottom: 1.5rem; }
+.heroTitle { font-size: clamp(3rem, 7vw, 6rem); max-width: 700px; }
+.heroTitle em { font-style: italic; color: var(--ink-mid); }
+.heroDesc { font-size: 1rem; max-width: 500px; margin-top: 1.5rem; color: var(--ink-mid); }
+
+/* ─── TIERS ─── */
+.tiers { background: var(--white); }
+.tierList { display: flex; flex-direction: column; }
+
+.tier {
+  border-bottom: 1px solid var(--rule);
+  transition: background var(--transition);
+}
+.tier:first-child { border-top: 1px solid var(--rule); }
+.tier:hover { background: var(--cream); }
+.tierFeatured { background: var(--cream-dark) !important; }
+.tierFeatured:hover { background: var(--rule-light) !important; }
+
+.tierHeader {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem 3rem;
+  cursor: pointer;
+}
+
+.tierNum {
+  font-family: var(--font-mono);
+  font-size: 0.6rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+}
+
+.tierTitles { display: flex; flex-direction: column; gap: 0.3rem; }
+.tierTitle { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--ink); margin: 0; }
+.tierSubtitle { font-size: 0.78rem; color: var(--ink-light); letter-spacing: 0.05em; }
+
+.tierPrice {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 2vw, 2rem);
+  color: var(--ink); white-space: nowrap; text-align: right;
+}
+
+.tierDuration {
+  font-family: var(--font-mono); font-size: 0.6rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--ink-light); text-align: right;
+}
+
+.tierBody {
+  padding: 0 3rem 3rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.tierDesc { font-size: 0.92rem; color: var(--ink-mid); line-height: 1.8; max-width: 500px; }
+
+.tierIncludes { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+.tierIncludes li { font-size: 0.85rem; color: var(--ink-mid); display: flex; align-items: center; gap: 0.6rem; }
+
+.tierRight { display: flex; flex-direction: column; gap: 1.5rem; justify-content: flex-start; padding-left: 3rem; border-left: 1px solid var(--rule); }
+
+.tierIdeal {
+  font-family: var(--font-display); font-size: 1.05rem; font-style: italic;
+  color: var(--ink); line-height: 1.5;
+}
+
+/* ─── PROCESS ─── */
+.process { background: var(--cream); border-top: 1px solid var(--rule); }
+.processHeader { margin-bottom: 4rem; }
+.processH { font-size: clamp(2.5rem, 4vw, 4rem); margin-top: 1.25rem; }
+.processH em { font-style: italic; color: var(--ink-mid); }
+
+.processGrid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--rule); border-top: 1px solid var(--rule);
+}
+
+.processStep {
+  padding: 2.5rem;
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: background var(--transition);
+}
+.processStep:hover { background: var(--white); }
+
+.processNum { font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; color: var(--gold); line-height: 1; opacity: 0.5; }
+.processStep h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--ink); }
+.processStep p { font-size: 0.85rem; }
+
+/* ─── FAQ ─── */
+.faq { background: var(--white); border-top: 1px solid var(--rule); }
+.faqGrid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: start; }
+.faqTitle { font-size: clamp(2.2rem, 3.5vw, 3.5rem); margin-top: 1.25rem; }
+.faqTitle em { font-style: italic; color: var(--ink-mid); }
+.faqList { display: flex; flex-direction: column; }
+
+.faqItem { border-bottom: 1px solid var(--rule); }
+.faqItem:first-child { border-top: 1px solid var(--rule); }
+
+.faqQ {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; background: none; border: none; cursor: pointer;
+  padding: 1.4rem 0; text-align: left;
+  font-family: var(--font-body); font-size: 0.9rem; font-weight: 500;
+  color: var(--ink); transition: color var(--transition);
+}
+.faqQ:hover { color: var(--ink-mid); }
+.faqOpen .faqQ { color: var(--gold); }
+.faqIcon { font-size: 1.2rem; color: var(--ink-light); flex-shrink: 0; line-height: 1; }
+.faqA { font-size: 0.88rem; padding-bottom: 1.4rem; color: var(--ink-mid); line-height: 1.8; }
+
+/* ─── CTA ─── */
+.cta { background: var(--dark); padding: 8rem 0; text-align: center; }
+.ctaInner { max-width: 580px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.ctaEyebrow { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,245,240,0.3); }
+.ctaH { font-size: clamp(3rem, 5vw, 4.5rem); color: var(--cream); font-weight: 400; }
+.ctaH em { font-style: italic; color: rgba(247,245,240,0.55); }
+.ctaInner p { color: rgba(247,245,240,0.45); text-align: center; }
+
+.btnLight {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--cream); color: var(--ink);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.9rem 2rem; transition: background var(--transition); text-decoration: none;
+}
+.btnLight:hover { background: var(--white); color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .tierBody { grid-template-columns: 1fr; gap: 2rem; }
+  .tierRight { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 2rem; }
+  .processGrid { grid-template-columns: 1fr 1fr; }
+  .faqGrid { grid-template-columns: 1fr; gap: 3rem; }
+}
+@media (max-width: 768px) {
+  .tierHeader { grid-template-columns: 3rem 1fr; gap: 1rem; }
+  .tierPrice, .tierDuration { display: none; }
+  .processGrid { grid-template-columns: 1fr; }
+}

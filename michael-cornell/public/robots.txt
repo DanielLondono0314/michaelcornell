@@ -1,0 +1,13 @@
+# Michael Cornell — themichaelcornell.com
+# robots.txt — full crawl access, sitemap reference
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# Search engines: respect rate limits
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://themichaelcornell.com/sitemap.xml

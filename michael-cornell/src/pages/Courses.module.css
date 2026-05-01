@@ -1,0 +1,119 @@
+.fadeIn { opacity: 0; transform: translateY(18px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fadeIn.visible { opacity: 1; transform: translateY(0); }
+
+.btnDark {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--ink); color: var(--cream);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.9rem 2rem; transition: background var(--transition); text-decoration: none;
+}
+.btnDark:hover { background: var(--ink-mid); color: var(--cream); }
+
+.btnOutline {
+  display: inline-flex; align-items: center;
+  background: transparent; color: var(--ink);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--ink);
+  transition: color var(--transition); text-decoration: none;
+}
+.btnOutline:hover { color: var(--ink-mid); }
+
+.btnGhost {
+  display: inline-flex; align-items: center;
+  background: transparent; color: var(--ink-mid);
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--rule);
+  transition: color var(--transition), border-color var(--transition); text-decoration: none;
+}
+.btnGhost:hover { color: var(--ink); border-color: var(--ink); }
+
+.check { color: var(--gold); font-weight: 700; flex-shrink: 0; }
+.page { padding-top: 5.5rem; background: var(--cream); }
+
+/* ─── HERO ─── */
+.hero { padding: 5rem 0 6rem; border-bottom: 1px solid var(--rule); }
+.heroTitle { font-size: clamp(3rem, 7vw, 6rem); margin: 1.5rem 0; }
+.heroTitle em { font-style: italic; color: var(--ink-mid); }
+.heroDesc { font-size: 1rem; max-width: 500px; color: var(--ink-mid); margin-bottom: 1.5rem; }
+.heroBadges { display: flex; gap: 1rem; flex-wrap: wrap; }
+.heroBadges span {
+  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--ink-light); border: 1px solid var(--rule); padding: 0.35rem 0.8rem;
+}
+
+/* ─── COURSE LIST ─── */
+.list { background: var(--white); padding: 0; }
+.courseList { display: flex; flex-direction: column; }
+
+.courseCard {
+  border-bottom: 1px solid var(--rule);
+  transition: background var(--transition);
+}
+.courseCard:first-child { border-top: 1px solid var(--rule); }
+.courseCard:hover { background: var(--cream); }
+.courseCardFeatured { background: var(--cream-dark) !important; }
+
+.courseHeader {
+  display: grid; grid-template-columns: 4rem 1fr auto auto;
+  align-items: center; gap: 2rem; padding: 2rem 3rem;
+}
+
+.courseIcon { font-size: 1.5rem; }
+.courseMeta { display: flex; flex-direction: column; gap: 0.25rem; }
+.courseTag {
+  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold);
+}
+.courseTitle { font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--ink); }
+.coursePrice { font-family: var(--font-display); font-size: 1.6rem; color: var(--ink); white-space: nowrap; }
+
+.courseBody { padding: 0 3rem 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.courseDesc { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.8; }
+.courseIncludes { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.courseIncludes li { font-size: 0.85rem; color: var(--ink-mid); display: flex; align-items: center; gap: 0.5rem; }
+.courseFooter { padding: 0 3rem 2.5rem; }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials { background: var(--cream); border-top: 1px solid var(--rule); }
+.testimonialsHeader { margin-bottom: 3.5rem; }
+.testimonialsH { font-size: clamp(2.2rem, 3.5vw, 3.5rem); margin-top: 1.25rem; }
+.testimonialsH em { font-style: italic; color: var(--ink-mid); }
+
+.testimonialGrid { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+.testimonialCard {
+  padding: 2.5rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 1.5rem;
+  transition: background var(--transition);
+}
+.testimonialCard:hover { background: var(--white); }
+.testimonialText { font-family: var(--font-display); font-size: 1.05rem; font-style: italic; color: var(--ink); line-height: 1.6; flex: 1; }
+.testimonialFooter { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.testimonialName { display: block; font-weight: 600; font-size: 0.85rem; color: var(--ink); }
+.testimonialLoc { display: block; font-size: 0.7rem; color: var(--ink-light); font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.testimonialResult { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+
+/* ─── UPGRADE ─── */
+.upgrade { background: var(--dark); padding: 8rem 0; text-align: center; }
+.upgradeInner { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.upgradeEyebrow { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,245,240,0.3); }
+.upgradeH { font-size: clamp(3rem, 5vw, 4.5rem); color: var(--cream); font-weight: 400; }
+.upgradeH em { font-style: italic; color: rgba(247,245,240,0.55); }
+.upgradeInner p { color: rgba(247,245,240,0.45); text-align: center; }
+.upgradeBtns { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+
+.btnLight {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--cream); color: var(--ink);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.9rem 2rem; transition: background var(--transition); text-decoration: none;
+}
+.btnLight:hover { background: var(--white); color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .courseBody { grid-template-columns: 1fr; gap: 1.5rem; }
+  .testimonialGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .courseHeader { grid-template-columns: 3rem 1fr; }
+  .coursePrice { display: none; }
+}
