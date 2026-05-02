@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Michael Cornell — Redirecting…</title>
+    <!--
+      SPA routing fix for GitHub Pages.
+      Source: https://github.com/rafgraph/spa-github-pages
+      GitHub Pages serves this 404 file for any unknown path. We capture the
+      requested path, encode it into a query string, and redirect to index.html
+      where a matching script (in index.html) decodes it back into a real route
+      before React Router boots — so deep links like /coaching keep working.
+    -->
+    <script type="text/javascript">
+      // Single-segment repo on user.github.io: keep first path segment as base.
+      // Set to 1 because GitHub Pages serves this site under /michaelcornell/.
+      var pathSegmentsToKeep = 1;
+
+      var l = window.location;
+      l.replace(
+        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') +
+        '/?/' +
+        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

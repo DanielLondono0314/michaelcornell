@@ -9,9 +9,13 @@ import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 import ScrollToTop from './components/layout/ScrollToTop'
 
+// Base path matches Vite's `base` so the same routes work on both
+// localhost (`/`) and GitHub Pages (`/michaelcornell`).
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
+
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <ScrollToTop />
       <Navbar />
       <Routes>
