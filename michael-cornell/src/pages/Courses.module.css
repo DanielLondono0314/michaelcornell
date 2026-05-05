@@ -1,119 +1,400 @@
-.fadeIn { opacity: 0; transform: translateY(18px); transition: opacity 0.75s ease, transform 0.75s ease; }
-.fadeIn.visible { opacity: 1; transform: translateY(0); }
+/* ─── FadeIn ─── */
+.fi { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fi.visible { opacity: 1; transform: translateY(0); }
 
-.btnDark {
+/* ─── Page ─── */
+.page { padding-top: 5rem; background: var(--white); }
+
+/* ─── Buttons ─── */
+.btnGold {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  background: var(--ink); color: var(--cream);
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.9rem 2rem; transition: background var(--transition); text-decoration: none;
+  background: var(--gold); color: var(--dark);
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  transition: background var(--transition);
+  text-decoration: none; cursor: pointer;
 }
-.btnDark:hover { background: var(--ink-mid); color: var(--cream); }
+.btnGold:hover { background: var(--gold-mid); }
 
 .btnOutline {
-  display: inline-flex; align-items: center;
+  display: inline-flex; align-items: center; gap: 0.5rem;
   background: transparent; color: var(--ink);
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
-  padding: 0.9rem 0; border-bottom: 1px solid var(--ink);
-  transition: color var(--transition); text-decoration: none;
+  border: 1px solid var(--ink);
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  transition: background var(--transition), color var(--transition);
+  text-decoration: none; cursor: pointer;
 }
-.btnOutline:hover { color: var(--ink-mid); }
-
-.btnGhost {
-  display: inline-flex; align-items: center;
-  background: transparent; color: var(--ink-mid);
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
-  padding: 0.9rem 0; border-bottom: 1px solid var(--rule);
-  transition: color var(--transition), border-color var(--transition); text-decoration: none;
-}
-.btnGhost:hover { color: var(--ink); border-color: var(--ink); }
-
-.check { color: var(--gold); font-weight: 700; flex-shrink: 0; }
-.page { padding-top: 5.5rem; background: var(--cream); }
-
-/* ─── HERO ─── */
-.hero { padding: 5rem 0 6rem; border-bottom: 1px solid var(--rule); }
-.heroTitle { font-size: clamp(3rem, 7vw, 6rem); margin: 1.5rem 0; }
-.heroTitle em { font-style: italic; color: var(--ink-mid); }
-.heroDesc { font-size: 1rem; max-width: 500px; color: var(--ink-mid); margin-bottom: 1.5rem; }
-.heroBadges { display: flex; gap: 1rem; flex-wrap: wrap; }
-.heroBadges span {
-  font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--ink-light); border: 1px solid var(--rule); padding: 0.35rem 0.8rem;
-}
-
-/* ─── COURSE LIST ─── */
-.list { background: var(--white); padding: 0; }
-.courseList { display: flex; flex-direction: column; }
-
-.courseCard {
-  border-bottom: 1px solid var(--rule);
-  transition: background var(--transition);
-}
-.courseCard:first-child { border-top: 1px solid var(--rule); }
-.courseCard:hover { background: var(--cream); }
-.courseCardFeatured { background: var(--cream-dark) !important; }
-
-.courseHeader {
-  display: grid; grid-template-columns: 4rem 1fr auto auto;
-  align-items: center; gap: 2rem; padding: 2rem 3rem;
-}
-
-.courseIcon { font-size: 1.5rem; }
-.courseMeta { display: flex; flex-direction: column; gap: 0.25rem; }
-.courseTag {
-  font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--gold);
-}
-.courseTitle { font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2rem); color: var(--ink); }
-.coursePrice { font-family: var(--font-display); font-size: 1.6rem; color: var(--ink); white-space: nowrap; }
-
-.courseBody { padding: 0 3rem 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-.courseDesc { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.8; }
-.courseIncludes { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
-.courseIncludes li { font-size: 0.85rem; color: var(--ink-mid); display: flex; align-items: center; gap: 0.5rem; }
-.courseFooter { padding: 0 3rem 2.5rem; }
-
-/* ─── TESTIMONIALS ─── */
-.testimonials { background: var(--cream); border-top: 1px solid var(--rule); }
-.testimonialsHeader { margin-bottom: 3.5rem; }
-.testimonialsH { font-size: clamp(2.2rem, 3.5vw, 3.5rem); margin-top: 1.25rem; }
-.testimonialsH em { font-style: italic; color: var(--ink-mid); }
-
-.testimonialGrid { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); }
-.testimonialCard {
-  padding: 2.5rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-  display: flex; flex-direction: column; gap: 1.5rem;
-  transition: background var(--transition);
-}
-.testimonialCard:hover { background: var(--white); }
-.testimonialText { font-family: var(--font-display); font-size: 1.05rem; font-style: italic; color: var(--ink); line-height: 1.6; flex: 1; }
-.testimonialFooter { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.testimonialName { display: block; font-weight: 600; font-size: 0.85rem; color: var(--ink); }
-.testimonialLoc { display: block; font-size: 0.7rem; color: var(--ink-light); font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
-.testimonialResult { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
-
-/* ─── UPGRADE ─── */
-.upgrade { background: var(--dark); padding: 8rem 0; text-align: center; }
-.upgradeInner { max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
-.upgradeEyebrow { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,245,240,0.3); }
-.upgradeH { font-size: clamp(3rem, 5vw, 4.5rem); color: var(--cream); font-weight: 400; }
-.upgradeH em { font-style: italic; color: rgba(247,245,240,0.55); }
-.upgradeInner p { color: rgba(247,245,240,0.45); text-align: center; }
-.upgradeBtns { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+.btnOutline:hover { background: var(--ink); color: var(--white); }
 
 .btnLight {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  background: var(--cream); color: var(--ink);
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.9rem 2rem; transition: background var(--transition); text-decoration: none;
+  background: var(--white); color: var(--ink);
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  transition: background var(--transition);
+  text-decoration: none; cursor: pointer;
 }
-.btnLight:hover { background: var(--white); color: var(--ink); }
+.btnLight:hover { background: var(--surface); color: var(--ink); }
 
-@media (max-width: 1100px) {
-  .courseBody { grid-template-columns: 1fr; gap: 1.5rem; }
+.check { color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 8rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.heroInner {
+  display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.6vw, 4.5rem);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.heroDesc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-mid);
+  max-width: 600px;
+  text-align: center;
+}
+
+.heroBadges {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  padding: 0.4rem 1rem;
+}
+
+/* ─── FEATURED COURSE ─── */
+.featuredSection {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.featuredCard {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: 0 2px 12px rgba(4,14,31,0.04);
+  overflow: hidden;
+}
+
+.featuredImgWrap {
+  position: relative;
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 360px;
+}
+
+.featuredImgInner {
+  font-size: 6rem;
+  opacity: 0.4;
+}
+
+.featuredBadge {
+  position: absolute;
+  top: 0; left: 0;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 0.5rem 1.25rem;
+}
+
+.featuredContent {
+  padding: 3rem 3rem 3rem 3.5rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+.featuredTag {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.featuredTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.featuredDesc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-mid);
+}
+
+.featuredIncludes {
+  display: flex; flex-direction: column; gap: 0.55rem;
+}
+.featuredIncludes li {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  display: flex; align-items: flex-start; gap: 0.6rem;
+}
+
+.featuredFooter {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.featuredPrice {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+
+/* ─── SECONDARY COURSES ─── */
+.secondary { background: var(--white); }
+
+.secondaryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.secondaryH {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.secondaryCount {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.courseCard {
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: 0 1px 4px rgba(4,14,31,0.04);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  display: flex; flex-direction: column;
+}
+.courseCard:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(4,14,31,0.08); }
+
+.courseImgArea {
+  height: 12rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.courseCardIcon { font-size: 3.5rem; opacity: 0.5; }
+
+.courseCardContent {
+  padding: 2rem 2rem 2rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  flex: 1;
+}
+
+.courseTag {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.courseCardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.courseCardDesc {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink-mid);
+  flex: 1;
+}
+
+.courseCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.75rem;
+}
+
+.courseCardPrice {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.testimonialsHeader { margin-bottom: 3.5rem; }
+
+.testimonialsH {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.75vw, 3rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 1rem;
+}
+
+.testimonialGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.testimonialCard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  transition: border-color var(--transition);
+}
+.testimonialCard:hover { border-color: var(--gold); }
+
+.testimonialText {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.testimonialFooter {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
+}
+
+.testimonialName {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.testimonialLoc {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-top: 0.2rem;
+}
+
+.testimonialResult {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  white-space: nowrap;
+}
+
+/* ─── UPGRADE ─── */
+.upgrade {
+  background: var(--dark);
+  text-align: center;
+}
+
+.upgradeInner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+}
+
+.upgradeH {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.75vw, 3rem);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.upgradeDesc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .featuredCard { grid-template-columns: 1fr; }
+  .featuredImgWrap { min-height: 200px; }
   .testimonialGrid { grid-template-columns: 1fr; }
 }
+
 @media (max-width: 768px) {
-  .courseHeader { grid-template-columns: 3rem 1fr; }
-  .coursePrice { display: none; }
+  .courseGrid { grid-template-columns: 1fr; }
+  .featuredFooter { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .heroBadges { flex-direction: column; align-items: center; }
 }

@@ -6,7 +6,6 @@ import styles from './Home.module.css'
 const PHOTOS = {
   hero:      'https://themichaelcornell.com/wp-content/uploads/2022/10/5-Copy-768x767-1-e1665611009526.png',
   lifestyle: 'https://themichaelcornell.com/wp-content/uploads/elementor/thumbs/9-q1tkx8gwbt4mwp1htwxfm9k94yui4dwrfqrmrya3uo.jpg',
-  running:   'https://themichaelcornell.com/wp-content/uploads/elementor/thumbs/17-q1tkx1w0zyv26tyrk9el3pe0lfaqcm7ghcpee20wsg.jpg',
 }
 
 function useFadeIn() {
@@ -33,24 +32,16 @@ function FI({ children, delay = 0, className = '' }) {
   )
 }
 
-const tiers = [
-  { n: '01', title: 'Strategy Session',   price: 'From $497',     desc: '60-min call · Diagnosis & roadmap',            cta: 'Book a Session' },
-  { n: '02', title: '90-Day Accelerator', price: 'From $2,997',   desc: 'Full build · Weekly calls · 3 months',         cta: 'Apply Now',     featured: true },
-  { n: '03', title: 'Inner Circle',       price: 'From $997/mo',  desc: 'Monthly · Community · Ongoing access',         cta: 'Join' },
-]
-
 const testimonials = [
-  { name: 'Douglas McGirt', loc: 'New York, NY', text: '"Working with Michael completely changed how I think about business. In six months I crossed six figures in revenue — something I\'d been chasing for years on my own."', result: '6 figures in 6 months' },
-  { name: 'Tara Williams',  loc: 'Atlanta, GA',  text: '"The Diabetic Resell Blueprint alone was worth 10x what I paid. No theory — just the exact system that works."', result: '$14k first month' },
-  { name: 'James Okafor',   loc: 'Houston, TX',  text: '"His VA scaling system helped me step out of the day-to-day and finally grow. I went from stuck to 7 figures."', result: 'Scaled to 7 figures' },
+  { name: 'Douglas McGirt', loc: 'New York, NY', result: '6 Figures in 6 Months', text: 'Working with Michael completely changed how I think about business. In six months I crossed six figures in revenue — something I\'d been chasing for years on my own.' },
+  { name: 'Tara Williams',  loc: 'Atlanta, GA',  result: '$14k First Month',     text: 'The Diabetic Resell Blueprint alone was worth 10x what I paid. No theory — just the exact system that works.' },
+  { name: 'James Okafor',   loc: 'Houston, TX',  result: 'Scaled to 7 Figures',  text: 'His VA scaling system helped me step out of the day-to-day and finally grow. I went from stuck to 7 figures.' },
 ]
 
-const courses = [
-  { icon: '—', title: 'The Diabetic Resell Blueprint',           price: '$397' },
-  { icon: '—', title: 'Scaling With Virtual Assistants',         price: '$397' },
-  { icon: '—', title: 'CRM Conversion for Dummies',              price: '$397' },
-  { icon: '—', title: 'Pallet System & VA Course',               price: '$497' },
-  { icon: '—', title: 'Complete Online Business Starter Package',price: '$997' },
+const services = [
+  { icon: 'psychology',    title: '1-on-1 Coaching', desc: 'Direct access to a proven operator. Get the diagnosis, the plan, and the accountability to execute it.', cta: 'View Coaching',  to: '/coaching' },
+  { icon: 'architecture',  title: 'The Academy',     desc: 'The exact systems used to build multiple 6- and 7-figure businesses — packaged into self-paced courses.', cta: 'Browse Courses', to: '/courses'  },
+  { icon: 'forum',         title: 'Book a Free Call', desc: "Not sure where to start? Get on a free 30-minute call and find out exactly where to focus your energy.", cta: 'Get in Touch',  to: '/contact'  },
 ]
 
 export default function Home() {
@@ -68,187 +59,154 @@ export default function Home() {
       serviceType: ['Business Coaching', 'Mentorship', 'Mastermind'],
     },
   })
+
   return (
     <main id="main">
 
       {/* ─── HERO ─── */}
       <section className={styles.hero}>
-        {/* Top info bar */}
-        <div className={styles.heroBar}>
-          <div className={styles.barCol}>
-            <span>Entrepreneur · Coach</span>
-            <span>(Saint Petersburg, FL)</span>
-          </div>
-          <div className={styles.barCol}>
-            <a href="tel:7273348061">(727) 334-8061</a>
-            <a href="mailto:themichaelcornell@gmail.com">themichaelcornell@gmail.com</a>
-          </div>
-          <div className={styles.barCol}>
-            <a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube ↗</a>
-          </div>
-        </div>
+        <div className="container">
+          <div className={styles.heroGrid}>
 
-        {/* Main hero grid */}
-        <div className={styles.heroMain}>
-          <div className={styles.heroLeft}>
-            <p className={styles.heroIntro}>
-              Stop trading<br />time for money.
-            </p>
-            <p className={styles.heroBody}>
-              I help entrepreneurs build businesses that generate 7-figure revenues without requiring your constant presence — systems that run, scale, and fund the life you actually want.
-            </p>
-            <div className={styles.heroStats}>
-              {[['500+','Students coached'],['$2M+','Revenue generated'],['6','Courses'],['5+','Years']].map(([v, l]) => (
-                <div key={l} className={styles.stat}>
-                  <span className={styles.statVal}>{v}</span>
-                  <span className={styles.statLbl}>{l}</span>
+            {/* Left */}
+            <div className={styles.heroLeft}>
+              <FI>
+                <span className="eyebrow">Entrepreneur · Coach</span>
+                <h1 className={styles.heroH1}>Stop trading<br />time for money.</h1>
+                <p className={styles.heroBody}>
+                  I help entrepreneurs build businesses that generate 7-figure revenues without requiring your constant presence — systems that run, scale, and fund the life you actually want.
+                </p>
+                <div className={styles.heroCtas}>
+                  <Link to="/coaching" className={styles.btnDark}>Work With Michael</Link>
+                  <Link to="/courses" className={styles.btnOutline}>Browse Courses →</Link>
                 </div>
-              ))}
+              </FI>
             </div>
-            <div className={styles.heroActions}>
-              <Link to="/coaching" className={styles.btnDark}>Work With Michael</Link>
-              <Link to="/courses" className={styles.btnGhost}>Browse Courses →</Link>
+
+            {/* Right — photo */}
+            <div className={styles.heroRight}>
+              <div className={styles.heroPhotoWrap}>
+                <img
+                  src={PHOTOS.hero}
+                  alt="Michael Cornell, business coach and entrepreneur"
+                  className={styles.heroPhoto}
+                  fetchPriority="high"
+                  decoding="async"
+                  width="520"
+                  height="520"
+                />
+                <div className={styles.heroPhotoOverlay} />
+              </div>
             </div>
-          </div>
-          <div className={styles.heroRight}>
-            <img
-              src={PHOTOS.hero}
-              alt="Michael Cornell, business coach and entrepreneur"
-              className={styles.heroPhoto}
-              fetchPriority="high"
-              decoding="async"
-              width="520"
-              height="520"
-            />
-          </div>
-        </div>
 
-        {/* Big name */}
-        <div className={styles.heroName}>
-          <span className={styles.heroFirst}>MICHAEL</span>
-          <span className={styles.heroLast}>CORNELL</span>
-        </div>
-
-        {/* Bottom contact row */}
-        <div className={styles.heroBottom}>
-          <div className={styles.heroBottomItem}>
-            <span className={styles.heroBottomVal}>(727) 334-8061</span>
-            <span className={styles.heroBottomLbl}>Call for a free consultation</span>
-          </div>
-          <div className={styles.heroDividerV} />
-          <div className={styles.heroBottomItem}>
-            <span className={styles.heroBottomVal}>themichaelcornell@gmail.com</span>
-            <span className={styles.heroBottomLbl}>Write for a free consultation</span>
           </div>
         </div>
       </section>
 
       {/* ─── STATS STRIP ─── */}
-      <div className={styles.strip}>
-        <div className={styles.stripInner}>
-          {['500+ Students Coached', '$2M+ Student Revenue', '6 Courses Published', '5+ Years Teaching', 'Saint Petersburg, FL'].map((item, i) => (
-            <span key={i} className={styles.stripItem}>{item}</span>
-          ))}
+      <div className={styles.statsStrip}>
+        <div className="container">
+          <div className={styles.statsGrid}>
+            {[
+              ['500+', 'Students Coached'],
+              ['$2M+', 'Student Revenue'],
+              ['6',    'Courses Published'],
+              ['5+',   'Years Teaching'],
+            ].map(([val, lbl]) => (
+              <div key={lbl} className={styles.statCell}>
+                <span className={styles.statVal}>{val}</span>
+                <span className={styles.statLbl}>{lbl}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* ─── STORY ─── */}
-      <section className={`section ${styles.story}`}>
-        <div className={styles.storyGrid}>
-          <FI className={styles.storyPhoto}>
-            <img src={PHOTOS.lifestyle} alt="Michael Cornell — entrepreneur lifestyle" loading="lazy" decoding="async" />
-          </FI>
-          <FI delay={150} className={styles.storyText}>
-            <span className="eyebrow">The Origin</span>
-            <h2 className={styles.storyH}>
-              I rejected the<br /><em>conventional path.</em>
-            </h2>
-            <p className={styles.storyLead}>
-              No degree required. No boss. No waiting 40 years to enjoy your money.
-            </p>
-            <p>
-              At 24, I was stuck — same income, rising costs, going nowhere. I discovered the diabetic supply resell business almost by accident. Within months I was generating 6 figures a month with no website, no cold calling, and no complicated setup.
-            </p>
-            <p>
-              Once I had the system, I built a VA team to run the day-to-day and freed myself to expand. Today, I've helped 500+ students replicate those same results across multiple niches.
-            </p>
-            <Link to="/about" className={styles.textLink}>Read the full story →</Link>
-          </FI>
-        </div>
-      </section>
-
-      {/* ─── PAIN POINTS ─── */}
-      <section className={styles.painSection}>
+      {/* ─── NARRATIVE ─── */}
+      <section className={`section ${styles.narrative}`}>
         <div className="container">
-          <FI className={styles.painHeader}>
-            <span className="eyebrow">Sound Familiar?</span>
-            <h2 className={styles.painH}>Where most entrepreneurs<br /><em>get stuck.</em></h2>
-          </FI>
-          <div className={styles.painGrid}>
-            {[
-              { n: '01', title: 'Revenue ceiling',       body: "You've hit a number and can't break past it — no matter how many more hours you put in." },
-              { n: '02', title: 'Business runs you',     body: "Take a week off and everything falls apart. You're the bottleneck in your own company." },
-              { n: '03', title: "Can't delegate",        body: "Every time you try to hire or hand off work, it creates more problems than it solves." },
-              { n: '04', title: 'No path to scale',      body: "You know you need systems but don't know where to start — or which lever actually moves the needle." },
-            ].map((p, i) => (
-              <FI key={p.n} delay={i * 70} className={styles.painCard}>
-                <span className={styles.painN}>{p.n}</span>
-                <h4 className={styles.painTitle}>{p.title}</h4>
-                <p className={styles.painBody}>{p.body}</p>
-              </FI>
-            ))}
+          <div className={styles.narrativeGrid}>
+
+            {/* Image col */}
+            <FI className={styles.narrativeImgWrap}>
+              <div className={styles.narrativeImgInner}>
+                <div className={styles.narrativeImgBorder} />
+                <img
+                  src={PHOTOS.lifestyle}
+                  alt="Michael Cornell — entrepreneur lifestyle"
+                  className={styles.narrativeImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </FI>
+
+            {/* Text col */}
+            <FI delay={150} className={styles.narrativeText}>
+              <span className="eyebrow">The Origin</span>
+              <h2 className={styles.narrativeH2}>From reseller to coach. The story behind the system.</h2>
+              <p>
+                At 24, I was stuck — same income, rising costs, going nowhere. I discovered the diabetic supply resell business almost by accident. Within months I was generating 6 figures a month with no website, no cold calling, and no complicated setup.
+              </p>
+              <p>
+                Once I had the system, I built a VA team to run the day-to-day and freed myself to expand. Today, I've helped 500+ students replicate those same results across multiple niches.
+              </p>
+              <blockquote className={styles.narrativeQuote}>
+                "Your current success is merely the foundation for your ultimate legacy."
+              </blockquote>
+              <Link to="/about" className={styles.textLink}>Read the full story →</Link>
+            </FI>
+
           </div>
         </div>
       </section>
 
-      {/* ─── COACHING MENU ─── */}
-      <section className={`section ${styles.coachingSection}`}>
+      {/* ─── SERVICES BENTO ─── */}
+      <section className={`section ${styles.services}`}>
         <div className="container">
-          <FI className={styles.coachingHeader}>
-            <span className="eyebrow">Work Directly With Michael</span>
-            <h2>Choose your<br /><em>path forward.</em></h2>
+          <FI className={styles.servicesHeader}>
+            <span className="eyebrow">The Blueprint</span>
+            <h2 className={styles.servicesH2}>Pathways to elite performance.</h2>
           </FI>
-
-          <div className={styles.coachingMenu}>
-            {tiers.map((t, i) => (
-              <FI key={t.title} delay={i * 80}>
-                <Link to="/coaching" className={`${styles.menuRow} ${t.featured ? styles.menuRowFeatured : ''}`}>
-                  <span className={styles.menuN}>{t.n}</span>
-                  <span className={styles.menuTitle}>{t.title}</span>
-                  <span className={styles.menuDesc}>{t.desc}</span>
-                  <span className={styles.menuPrice}>{t.price}</span>
-                  <span className={styles.menuArrow}>→</span>
+          <div className={styles.servicesGrid}>
+            {services.map((s, i) => (
+              <FI key={s.title} delay={i * 80}>
+                <Link to={s.to} className={styles.serviceCard}>
+                  <span className={`material-symbols-outlined ${styles.serviceIcon}`}>{s.icon}</span>
+                  <h3 className={styles.serviceTitle}>{s.title}</h3>
+                  <p className={styles.serviceDesc}>{s.desc}</p>
+                  <div className={styles.serviceFooter}>
+                    <span className={styles.serviceCta}>{s.cta}</span>
+                    <span className={`material-symbols-outlined ${styles.serviceArrow}`}>arrow_forward</span>
+                  </div>
                 </Link>
               </FI>
             ))}
           </div>
-
-          <FI delay={300} className={styles.coachingFooter}>
-            <Link to="/coaching" className={styles.btnDark}>See Full Coaching Details</Link>
-          </FI>
         </div>
       </section>
 
       {/* ─── FEATURED TESTIMONIAL ─── */}
-      <section className={`section ${styles.testimonialSection}`}>
+      <section className={`section ${styles.testimonials}`}>
         <div className="container">
-          <FI className={styles.featuredQuote}>
-            <div className={styles.stars}>
-              {[1,2,3,4,5].map(s => <span key={s} className={styles.star}>★</span>)}
-            </div>
-            <p className={styles.quoteText}>
+
+          {/* Featured */}
+          <FI className={styles.featuredBlock}>
+            <hr className={styles.goldLine} />
+            <blockquote className={styles.featuredQuote}>
               "Working with Michael completely changed how I think about business. In six months I crossed six figures in revenue — something I'd been chasing for years on my own."
-            </p>
-            <div className={styles.quoteAttrib}>
-              <span className={styles.quoteName}>Douglas McGirt</span>
-              <span className={styles.quoteLoc}>New York, NY · 6 Figures in 6 Months</span>
+            </blockquote>
+            <div className={styles.featuredAttrib}>
+              <span className={styles.featuredName}>Douglas McGirt</span>
+              <span className={styles.featuredRole}>New York, NY · 6 Figures in 6 Months</span>
             </div>
           </FI>
 
+          {/* Secondary testimonials */}
           <div className={styles.testimonialRow}>
             {testimonials.slice(1).map((t, i) => (
-              <FI key={t.name} delay={i * 100} className={styles.testimonialMinor}>
-                <p className={styles.testimonialText}>{t.text}</p>
+              <FI key={t.name} delay={i * 100} className={styles.testimonialCard}>
+                <p className={styles.testimonialText}>"{t.text}"</p>
                 <div className={styles.testimonialMeta}>
                   <span className={styles.testimonialName}>{t.name}</span>
                   <span className={styles.testimonialResult}>{t.result}</span>
@@ -256,53 +214,20 @@ export default function Home() {
               </FI>
             ))}
           </div>
+
         </div>
       </section>
-
-      {/* ─── COURSES TEASER ─── */}
-      <section className={`section ${styles.coursesSection}`}>
-        <div className={styles.coursesGrid}>
-          <FI className={styles.coursesLeft}>
-            <span className="eyebrow">Self-Paced Learning</span>
-            <h2>Learn at your<br /><em>own pace.</em></h2>
-            <p>
-              Not ready for 1-on-1 coaching? Start with the exact systems Michael used — packaged into step-by-step courses you can apply immediately.
-            </p>
-            <Link to="/courses" className={styles.btnDark} style={{ marginTop: '2rem' }}>Browse All Courses</Link>
-          </FI>
-          <FI delay={120} className={styles.coursesRight}>
-            {courses.map((c) => (
-              <div key={c.title} className={styles.courseRow}>
-                <span className={styles.courseTitle}>{c.title}</span>
-                <span className={styles.coursePrice}>{c.price}</span>
-              </div>
-            ))}
-          </FI>
-        </div>
-      </section>
-
-      {/* ─── LIFESTYLE PHOTO BREAK ─── */}
-      <div className={styles.photoBreak}>
-        <img src={PHOTOS.running} alt="Michael Cornell running outdoors" loading="lazy" decoding="async" />
-        <div className={styles.photoBreakOverlay}>
-          <p className={styles.photoBreakText}>
-            "The business should fund the life. Not consume it."
-          </p>
-        </div>
-      </div>
 
       {/* ─── FINAL CTA ─── */}
       <section className={styles.finalCta}>
         <div className="container">
           <FI className={styles.finalCtaInner}>
             <span className={styles.finalEyebrow}>Ready to start?</span>
-            <h2 className={styles.finalH}>
-              Build the business<br /><em>that sets you free.</em>
-            </h2>
-            <p>Your next chapter starts with one conversation. Book a free discovery call.</p>
+            <h2 className={styles.finalH2}>Build the business that sets you free.</h2>
+            <p className={styles.finalBody}>Your next chapter starts with one conversation.</p>
             <div className={styles.finalBtns}>
               <Link to="/contact" className={styles.btnLight}>Book a Free Call ↗</Link>
-              <Link to="/coaching" className={styles.btnLightGhost}>View Coaching →</Link>
+              <Link to="/coaching" className={styles.btnGhost}>View Coaching →</Link>
             </div>
           </FI>
         </div>

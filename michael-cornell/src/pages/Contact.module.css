@@ -1,112 +1,321 @@
-.fadeIn { opacity: 0; transform: translateY(18px); transition: opacity 0.75s ease, transform 0.75s ease; }
+/* ─── FADE IN ─── */
+.fadeIn { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
 .fadeIn.visible { opacity: 1; transform: translateY(0); }
-.check { color: var(--gold); flex-shrink: 0; }
-.page { padding-top: 5.5rem; background: var(--cream); }
 
-/* ─── HERO ─── */
-.hero { padding: 5rem 0 6rem; border-bottom: 1px solid var(--rule); }
-.heroTitle { font-size: clamp(3rem, 7vw, 6rem); margin: 1.5rem 0; }
-.heroTitle em { font-style: italic; color: var(--ink-mid); }
-.heroDesc { font-size: 1rem; max-width: 520px; color: var(--ink-mid); }
-
-/* ─── CONTACT SECTION ─── */
-.contactSection { background: var(--white); }
-
-.contactGrid {
-  display: grid; grid-template-columns: 1fr 1.4fr;
-  border-top: 1px solid var(--rule);
+/* ─── PAGE ─── */
+.page {
+  padding-top: 5rem;
+  min-height: 100vh;
+  background: var(--surface);
+  padding-bottom: 10rem;
 }
 
-/* ─── INFO ─── */
+/* ─── GRID ─── */
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 6rem;
+  padding-top: 6rem;
+}
+
+/* ─── INFO COLUMN ─── */
 .infoCol {
-  padding: 5rem 4rem 5rem 3rem;
-  border-right: 1px solid var(--rule);
-  display: flex; flex-direction: column; gap: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
-.infoBlock { display: flex; flex-direction: column; gap: 0; }
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+}
 
-.infoItem {
-  display: flex; align-items: flex-start; gap: 1.25rem;
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.quote {
+  border-left: 2px solid var(--ink);
+  padding-left: 1.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* ─── CONTACT LIST ─── */
+.contactList {
+  display: flex;
+  flex-direction: column;
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border);
   text-decoration: none;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--rule);
-  transition: background var(--transition);
+  transition: color var(--transition);
 }
-.infoItem:first-child { border-top: 1px solid var(--rule); }
-.infoIcon { font-size: 1rem; flex-shrink: 0; padding-top: 0.1rem; }
-.infoLabel { display: block; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.3rem; }
-.infoValue { display: block; font-size: 0.88rem; color: var(--ink); line-height: 1.5; }
-.infoItem:hover .infoValue { color: var(--gold); }
+.contactList > .contactItem:last-child {
+  border-bottom: 1px solid var(--border);
+}
 
-.expectBlock { display: flex; flex-direction: column; gap: 1rem; }
-.expectTitle { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); }
-.expectList { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-.expectList li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.88rem; color: var(--ink-mid); }
+.contactLabel {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
 
-/* ─── FORM ─── */
+.contactValue {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+  transition: color var(--transition);
+}
+
+a.contactItem:hover .contactValue {
+  color: var(--gold-dark);
+}
+
+/* ─── WHAT TO EXPECT ─── */
+.expectBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.expectTitle {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.expectList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.expectList li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+}
+
+.check {
+  color: var(--gold-dark);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ─── FORM COLUMN ─── */
 .formCol {
-  padding: 5rem 3rem 5rem 4rem;
-  display: flex; flex-direction: column; justify-content: flex-start;
+  display: flex;
+  flex-direction: column;
 }
 
-.form { display: flex; flex-direction: column; gap: 1.5rem; }
+/* ─── FORM CARD ─── */
+.form {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 3rem;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
 
-.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.formGroup { display: flex; flex-direction: column; gap: 0.5rem; }
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* ─── FORM GROUP (floating label) ─── */
+.formGroup {
+  position: relative;
+  margin-bottom: 2rem;
+}
 
 .formGroup label {
-  font-family: var(--font-mono); font-size: 0.58rem; font-weight: 500;
-  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-light);
+  position: absolute;
+  top: 0.75rem;
+  left: 0;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  pointer-events: none;
+  transition: transform var(--transition), font-size var(--transition), color var(--transition);
+  transform-origin: left top;
 }
 
 .formGroup input,
-.formGroup select,
-.formGroup textarea {
-  background: var(--cream); border: none; border-bottom: 1px solid var(--rule);
-  padding: 0.8rem 0;
-  color: var(--ink); font-family: var(--font-body); font-size: 0.92rem;
-  transition: border-color var(--transition);
-  outline: none; width: 100%; border-radius: 0;
-  appearance: none; -webkit-appearance: none;
+.formGroup textarea,
+.formGroup select {
+  width: 100%;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  padding: 1.5rem 0 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  outline: none;
+  border-radius: 0;
+  transition: border-bottom-color var(--transition);
 }
-.formGroup input:focus,
-.formGroup select:focus,
-.formGroup textarea:focus { border-bottom-color: var(--ink); }
-.formGroup input::placeholder,
-.formGroup textarea::placeholder { color: var(--ink-light); }
-.formGroup select option { background: var(--cream); }
-.formGroup textarea { resize: vertical; min-height: 120px; background: transparent; }
 
-.submitBtn {
-  background: var(--ink); color: var(--cream);
-  font-family: var(--font-body); font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 1rem 2.5rem; cursor: pointer; border: none;
-  transition: background var(--transition);
-  align-self: flex-start; margin-top: 0.5rem;
+.formGroup input:focus,
+.formGroup textarea:focus,
+.formGroup select:focus {
+  border-bottom-color: var(--ink);
 }
-.submitBtn:hover { background: var(--ink-mid); }
+
+/* Float label on focus or when field has value */
+.formGroup input:focus + label,
+.formGroup input:not(:placeholder-shown) + label,
+.formGroup textarea:focus + label,
+.formGroup textarea:not(:placeholder-shown) + label,
+.formGroup select:focus + label,
+.formGroup select:not([value=""]) + label {
+  transform: translateY(-1.25rem);
+  font-size: 0.65rem;
+}
+
+/* Alternate: label before input — use :focus-within on parent */
+.formGroup:focus-within label {
+  transform: translateY(-1.25rem);
+  font-size: 0.65rem;
+  color: var(--ink);
+}
+
+.formGroup select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ─── SUBMIT BUTTON ─── */
+.submitBtn {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1.2rem 3rem;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition);
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.submitBtn:hover {
+  background: var(--ink-mid);
+}
 
 /* ─── SUCCESS ─── */
 .successMsg {
-  background: var(--cream); border: 1px solid var(--rule);
-  padding: 4rem; display: flex; flex-direction: column; align-items: center;
-  text-align: center; gap: 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 4rem 3rem;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
 }
-.successIcon {
-  width: 3rem; height: 3rem; background: var(--ink); color: var(--cream);
-  font-size: 1.1rem; font-weight: 600; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-}
-.successMsg h3 { font-family: var(--font-display); font-size: 2rem; }
-.successMsg p { max-width: 360px; }
 
-@media (max-width: 1024px) {
-  .contactGrid { grid-template-columns: 1fr; }
-  .infoCol { border-right: none; border-bottom: 1px solid var(--rule); padding: 3rem 2rem; }
-  .formCol { padding: 3rem 2rem; }
+.successIcon {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--gold-dark);
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.successMsg h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.successMsg p {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  max-width: 360px;
+  margin: 0;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .page {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-top: 4rem;
+  }
+
+  .form {
+    padding: 2rem 1.5rem;
+  }
+
+  .submitBtn {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
 @media (max-width: 640px) {
-  .formRow { grid-template-columns: 1fr; }
+  .formRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }

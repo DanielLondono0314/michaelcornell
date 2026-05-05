@@ -3,14 +3,21 @@ import { Link } from 'react-router-dom'
 import { useSEO } from '../hooks/useSEO'
 import styles from './Courses.module.css'
 
-function FadeIn({ children, delay = 0, className = '' }) {
+function useFadeIn() {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current; if (!el) return
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add(styles.visible); obs.disconnect() } }, { threshold: 0.08 })
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add(styles.visible); obs.disconnect() }
+    }, { threshold: 0.08 })
     obs.observe(el); return () => obs.disconnect()
   }, [])
-  return <div ref={ref} className={`${styles.fadeIn} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
+  return ref
+}
+
+function FI({ children, delay = 0, className = '' }) {
+  const ref = useFadeIn()
+  return <div ref={ref} className={`${styles.fi} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
 }
 
 const courses = [
@@ -52,6 +59,8 @@ const testimonials = [
   { name: 'James Okafor', loc: 'Houston', text: '"Made back my investment in the CRM course in 2 weeks using the retargeting sequences."', result: 'ROI in 2 weeks' },
 ]
 
+const [featured, ...secondary] = courses
+
 export default function Courses() {
   useSEO({
     title: 'Self-Paced Courses — Diabetic Resell, VA Systems, CRM',
@@ -74,55 +83,85 @@ export default function Courses() {
       })),
     },
   })
+
   return (
     <main id="main" className={styles.page}>
+
       {/* ─── HERO ─── */}
       <section className={styles.hero}>
         <div className="container">
-          <FadeIn>
+          <FI className={styles.heroInner}>
             <span className="eyebrow">Self-Paced Learning</span>
-            <h1 className={styles.heroTitle}>
-              The exact systems.<br /><em>Step by step.</em>
-            </h1>
-            <p className={styles.heroDesc}>Every course is built from Michael's real businesses. Not theory. Start with one, or get everything in the complete package.</p>
+            <h1 className={styles.heroTitle}>Elite Education.</h1>
+            <p className={styles.heroDesc}>Curated systems for entrepreneurs ready to scale. Built from real businesses, not theory.</p>
             <div className={styles.heroBadges}>
-              <span>Instant Access</span>
-              <span>Lifetime Updates</span>
-              <span>500+ Students</span>
+              <span className={styles.badge}>Instant Access</span>
+              <span className={styles.badge}>Lifetime Updates</span>
+              <span className={styles.badge}>500+ Students</span>
             </div>
-          </FadeIn>
+          </FI>
         </div>
       </section>
 
-      {/* ─── COURSES ─── */}
-      <section className={styles.list}>
+      {/* ─── FEATURED COURSE ─── */}
+      <section className={styles.featuredSection}>
         <div className="container">
-          <div className={styles.courseList}>
-            {courses.map((c, i) => (
-              <FadeIn key={c.title} delay={i * 60}>
-                <div className={`${styles.courseCard} ${c.featured ? styles.courseCardFeatured : ''}`}>
-                  <div className={styles.courseHeader}>
-                    <span className={styles.courseIcon}>{c.icon}</span>
-                    <div className={styles.courseMeta}>
-                      <span className={styles.courseTag}>{c.tag}</span>
-                      <h3 className={styles.courseTitle}>{c.title}</h3>
+          <FI>
+            <div className={styles.featuredCard}>
+              <div className={styles.featuredImgWrap}>
+                <div className={styles.featuredImgInner}>
+                  <span className={styles.featuredIcon}>{featured.icon}</span>
+                </div>
+                <span className={styles.featuredBadge}>Flagship Program</span>
+              </div>
+              <div className={styles.featuredContent}>
+                <span className={styles.featuredTag}>Bestseller</span>
+                <h2 className={styles.featuredTitle}>{featured.title}</h2>
+                <p className={styles.featuredDesc}>{featured.desc}</p>
+                <ul className={styles.featuredIncludes}>
+                  {featured.includes.map(f => (
+                    <li key={f}><span className={styles.check}>✓</span>{f}</li>
+                  ))}
+                </ul>
+                <div className={styles.featuredFooter}>
+                  <span className={styles.featuredPrice}>{featured.price}</span>
+                  <a href="https://themichaelcornell.com/all-courses" target="_blank" rel="noreferrer" className={styles.btnGold}>
+                    Enroll Now →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </FI>
+        </div>
+      </section>
+
+      {/* ─── SECONDARY COURSES ─── */}
+      <section className={`section ${styles.secondary}`}>
+        <div className="container">
+          <div className={styles.secondaryHeader}>
+            <h3 className={styles.secondaryH}>Core Curriculum</h3>
+            <span className={styles.secondaryCount}>{secondary.length} Courses</span>
+          </div>
+          <div className={styles.courseGrid}>
+            {secondary.map((c, i) => (
+              <FI key={c.title} delay={i * 70}>
+                <div className={styles.courseCard}>
+                  <div className={styles.courseImgArea}>
+                    <span className={styles.courseCardIcon}>{c.icon}</span>
+                  </div>
+                  <div className={styles.courseCardContent}>
+                    <span className={styles.courseTag}>{c.tag}</span>
+                    <h4 className={styles.courseCardTitle}>{c.title}</h4>
+                    <p className={styles.courseCardDesc}>{c.desc}</p>
+                    <div className={styles.courseCardFooter}>
+                      <span className={styles.courseCardPrice}>{c.price}</span>
+                      <a href="https://themichaelcornell.com/all-courses" target="_blank" rel="noreferrer" className={styles.btnOutline}>
+                        Enroll →
+                      </a>
                     </div>
-                    <span className={styles.coursePrice}>{c.price}</span>
-                    <span />
-                  </div>
-                  <div className={styles.courseBody}>
-                    <p className={styles.courseDesc}>{c.desc}</p>
-                    <ul className={styles.courseIncludes}>
-                      {c.includes.map(f => <li key={f}><span className={styles.check}>✓</span>{f}</li>)}
-                    </ul>
-                  </div>
-                  <div className={styles.courseFooter}>
-                    <a href="https://themichaelcornell.com/all-courses" target="_blank" rel="noreferrer" className={c.featured ? styles.btnDark : styles.btnOutline}>
-                      Enroll Now →
-                    </a>
                   </div>
                 </div>
-              </FadeIn>
+              </FI>
             ))}
           </div>
         </div>
@@ -131,13 +170,13 @@ export default function Courses() {
       {/* ─── TESTIMONIALS ─── */}
       <section className={`section ${styles.testimonials}`}>
         <div className="container">
-          <FadeIn className={styles.testimonialsHeader}>
+          <FI className={styles.testimonialsHeader}>
             <span className="eyebrow">Student Results</span>
-            <h2 className={styles.testimonialsH}>What they're <em>saying</em></h2>
-          </FadeIn>
+            <h2 className={styles.testimonialsH}>What they're saying</h2>
+          </FI>
           <div className={styles.testimonialGrid}>
             {testimonials.map((t, i) => (
-              <FadeIn key={t.name} delay={i * 80}>
+              <FI key={t.name} delay={i * 80}>
                 <div className={styles.testimonialCard}>
                   <p className={styles.testimonialText}>{t.text}</p>
                   <div className={styles.testimonialFooter}>
@@ -148,26 +187,24 @@ export default function Courses() {
                     <span className={styles.testimonialResult}>{t.result}</span>
                   </div>
                 </div>
-              </FadeIn>
+              </FI>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── UPGRADE ─── */}
-      <section className={styles.upgrade}>
+      {/* ─── UPGRADE CTA ─── */}
+      <section className={`section ${styles.upgrade}`}>
         <div className="container">
-          <FadeIn className={styles.upgradeInner}>
-            <span className={styles.upgradeEyebrow}>Want More?</span>
-            <h2 className={styles.upgradeH}>Ready for<br /><em>1-on-1 coaching?</em></h2>
-            <p>Courses give you the roadmap. Coaching puts Michael in the driver's seat with you.</p>
-            <div className={styles.upgradeBtns}>
-              <Link to="/coaching" className={styles.btnLight}>Explore Coaching</Link>
-              <Link to="/contact" className={styles.btnGhost} style={{ color: 'rgba(247,245,240,0.5)', borderColor: 'rgba(247,245,240,0.15)' }}>Book a Free Call ↗</Link>
-            </div>
-          </FadeIn>
+          <FI className={styles.upgradeInner}>
+            <span className="eyebrow">Want More?</span>
+            <h2 className={styles.upgradeH}>Ready for 1-on-1 coaching?</h2>
+            <p className={styles.upgradeDesc}>Courses give you the roadmap. Coaching puts Michael in the driver's seat with you.</p>
+            <Link to="/coaching" className={styles.btnLight}>Explore Coaching</Link>
+          </FI>
         </div>
       </section>
+
     </main>
   )
 }

@@ -3,14 +3,21 @@ import { Link } from 'react-router-dom'
 import { useSEO } from '../hooks/useSEO'
 import styles from './Coaching.module.css'
 
-function FadeIn({ children, delay = 0, className = '' }) {
+function useFadeIn() {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current; if (!el) return
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add(styles.visible); obs.disconnect() } }, { threshold: 0.08 })
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.add(styles.visible); obs.disconnect() }
+    }, { threshold: 0.08 })
     obs.observe(el); return () => obs.disconnect()
   }, [])
-  return <div ref={ref} className={`${styles.fadeIn} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
+  return ref
+}
+
+function FI({ children, delay = 0, className = '' }) {
+  const ref = useFadeIn()
+  return <div ref={ref} className={`${styles.fi} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
 }
 
 const tiers = [
@@ -105,39 +112,85 @@ export default function Coaching() {
       ],
     },
   })
+
   return (
     <main id="main" className={styles.page}>
+
       {/* ─── HERO ─── */}
-      <section className={styles.hero}>
+      <section className={`section ${styles.hero}`}>
         <div className="container">
-          <FadeIn>
-            <span className="eyebrow">Work Directly With Michael</span>
-            <h1 className={styles.heroTitle}>
-              Your business,<br /><em>my full attention.</em>
-            </h1>
-            <p className={styles.heroDesc}>Three ways to work together. One goal: build the business that funds your life.</p>
-          </FadeIn>
+          <div className={styles.heroGrid}>
+            <FI className={styles.heroLeft}>
+              <span className="eyebrow">Executive Mentorship</span>
+              <h1 className={styles.heroTitle}>Master the game<br />of business.</h1>
+              <p className={styles.heroDesc}>The architecture of wealth is not accidental. It is engineered — with the right systems, the right decisions, and the right guidance at every stage of growth.</p>
+              <a href="#tiers" className={styles.btnOutline}>View Mentorship Tiers</a>
+            </FI>
+            <FI delay={120} className={styles.heroRight}>
+              <div className={styles.heroImgWrap}>
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMGjSBQAVYkvHDDexXFEIdJAf9rJPYmOSHYHBVUKvPGNEJUP2xns8Y6lM2J1lcOiS4NgUSLVk1lpUFJwuKXZAsVONo8pRKTW0dQz0HgVGQlxvzYOYdwyUhLB4_uGo6_FOGzUjCXxYaWUIkSQ_S2oaEizk28nT7RGfSf7FkmMNLiGeWKo_K-vIWmjxl8jtEHdawxq3vtcPDVyNDiUGq9NW6NB7Vbt0wsUsttr0q3EHOiqvw1kUhuVf7sAJzOLnDLSHodwxL3Z7sxZE"
+                  alt="Strategic architecture"
+                  className={styles.heroImg}
+                />
+                <div className={styles.heroImgAccent} />
+              </div>
+            </FI>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PHILOSOPHY ─── */}
+      <section className={`section ${styles.philosophy}`}>
+        <div className="container">
+          <div className={styles.philosophyGrid}>
+            <FI className={styles.philosophyLeft}>
+              <h2 className={styles.philosophyH}>The first million is a math problem.</h2>
+              <p className={styles.philosophyP}>Most entrepreneurs don't fail because they lack ambition — they fail because they lack a system. The right business model, applied with discipline, produces predictable results regardless of background or experience.</p>
+              <p className={styles.philosophyP}>Michael's frameworks strip away the noise and give you a direct line to what actually moves the needle: product selection, operations design, team leverage, and conversion optimization.</p>
+            </FI>
+            <FI delay={100} className={styles.philosophyRight}>
+              <div className={styles.statsGrid}>
+                {[
+                  { val: '$1M+', label: 'Revenue Target' },
+                  { val: '90',   label: 'Day Protocol'   },
+                  { val: '1:1',  label: 'Direct Access'  },
+                  { val: '24/7', label: 'Strategic Support' },
+                ].map(s => (
+                  <div key={s.label} className={styles.statCell}>
+                    <span className={styles.statVal}>{s.val}</span>
+                    <span className={styles.statLabel}>{s.label}</span>
+                  </div>
+                ))}
+              </div>
+            </FI>
+          </div>
         </div>
       </section>
 
       {/* ─── TIERS ─── */}
-      <section className={`section ${styles.tiers}`}>
+      <section className={`section ${styles.tiers}`} id="tiers">
         <div className="container">
+          <FI className={styles.tiersHeader}>
+            <h2 className={styles.tiersH}>Mentorship Frameworks</h2>
+            <div className={styles.goldRule} />
+          </FI>
           <div className={styles.tierList}>
             {tiers.map((tier, i) => (
-              <FadeIn key={tier.title} delay={i * 80}>
-                <div className={`${styles.tier} ${tier.featured ? styles.tierFeatured : ''}`}>
+              <FI key={tier.title} delay={i * 80}>
+                <div className={`${styles.tierCard} ${tier.featured ? styles.tierFeatured : ''}`}>
                   <div className={styles.tierHeader}>
-                    <span className={styles.tierNum}>{tier.n}</span>
-                    <div className={styles.tierTitles}>
-                      <h2 className={styles.tierTitle}>{tier.title}</h2>
-                      <p className={styles.tierSubtitle}>{tier.subtitle}</p>
+                    <div className={styles.tierHeaderLeft}>
+                      <span className={styles.tierNum}>{tier.n}</span>
+                      <div>
+                        <h3 className={styles.tierTitle}>{tier.title}</h3>
+                        <span className={styles.tierDuration}>{tier.duration}</span>
+                      </div>
                     </div>
-                    <span className={styles.tierDuration}>{tier.duration}</span>
                     <span className={styles.tierPrice}>{tier.price}</span>
                   </div>
                   <div className={styles.tierBody}>
-                    <div>
+                    <div className={styles.tierBodyLeft}>
                       <p className={styles.tierDesc}>{tier.desc}</p>
                       <ul className={styles.tierIncludes}>
                         {tier.includes.map(f => (
@@ -145,13 +198,13 @@ export default function Coaching() {
                         ))}
                       </ul>
                     </div>
-                    <div className={styles.tierRight}>
-                      <p className={styles.tierIdeal}>"{tier.idealFor}"</p>
-                      <Link to="/contact" className={styles.btnDark}>{tier.cta} →</Link>
+                    <div className={styles.tierBodyRight}>
+                      <blockquote className={styles.tierIdeal}>"{tier.idealFor}"</blockquote>
+                      <Link to="/contact" className={tier.featured ? styles.btnGold : styles.btnOutline}>{tier.cta} →</Link>
                     </div>
                   </div>
                 </div>
-              </FadeIn>
+              </FI>
             ))}
           </div>
         </div>
@@ -160,19 +213,19 @@ export default function Coaching() {
       {/* ─── PROCESS ─── */}
       <section className={`section ${styles.process}`}>
         <div className="container">
-          <FadeIn className={styles.processHeader}>
-            <span className="eyebrow">How It Works</span>
-            <h2 className={styles.processH}>From first contact,<br /><em>to first results.</em></h2>
-          </FadeIn>
+          <FI className={styles.processHeader}>
+            <h2 className={styles.processH}>From first contact to first results.</h2>
+            <div className={styles.goldRule} />
+          </FI>
           <div className={styles.processGrid}>
             {process.map((p, i) => (
-              <FadeIn key={p.step} delay={i * 80}>
+              <FI key={p.step} delay={i * 80}>
                 <div className={styles.processStep}>
                   <span className={styles.processNum}>{p.step}</span>
-                  <h4>{p.title}</h4>
-                  <p>{p.desc}</p>
+                  <h4 className={styles.processTitle}>{p.title}</h4>
+                  <p className={styles.processDesc}>{p.desc}</p>
                 </div>
-              </FadeIn>
+              </FI>
             ))}
           </div>
         </div>
@@ -182,17 +235,17 @@ export default function Coaching() {
       <section className={`section ${styles.faq}`}>
         <div className="container">
           <div className={styles.faqGrid}>
-            <FadeIn>
+            <FI className={styles.faqLeft}>
               <span className="eyebrow">Questions</span>
-              <h2 className={styles.faqTitle}>Everything you<br /><em>need to know</em></h2>
-              <p style={{ marginTop: '1rem' }}>
+              <h2 className={styles.faqTitle}>Everything you need to know</h2>
+              <p className={styles.faqContact}>
                 Still have questions?<br />
-                <a href="mailto:themichaelcornell@gmail.com" style={{ color: 'var(--gold)', textDecoration: 'underline' }}>themichaelcornell@gmail.com</a>
+                <a href="mailto:themichaelcornell@gmail.com" className={styles.faqEmail}>themichaelcornell@gmail.com</a>
               </p>
-            </FadeIn>
+            </FI>
             <div className={styles.faqList}>
               {faqs.map((f, i) => (
-                <FadeIn key={f.q} delay={i * 50}><Faq q={f.q} a={f.a} /></FadeIn>
+                <FI key={f.q} delay={i * 50}><Faq q={f.q} a={f.a} /></FI>
               ))}
             </div>
           </div>
@@ -200,16 +253,17 @@ export default function Coaching() {
       </section>
 
       {/* ─── CTA ─── */}
-      <section className={styles.cta}>
+      <section className={`section ${styles.cta}`}>
         <div className="container">
-          <FadeIn className={styles.ctaInner}>
-            <span className={styles.ctaEyebrow}>Limited Spots Available</span>
-            <h2 className={styles.ctaH}>Don't wait for<br /><em>the perfect moment.</em></h2>
-            <p>The best time to start was yesterday. Apply for a spot now.</p>
+          <FI className={styles.ctaInner}>
+            <span className="eyebrow">Limited Spots</span>
+            <h2 className={styles.ctaH}>Don't wait for the perfect moment.</h2>
+            <p className={styles.ctaDesc}>The best time to start was yesterday. Apply for a spot now.</p>
             <Link to="/contact" className={styles.btnLight}>Apply for Coaching ↗</Link>
-          </FadeIn>
+          </FI>
         </div>
       </section>
+
     </main>
   )
 }
