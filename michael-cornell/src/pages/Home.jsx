@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useSEO } from '../hooks/useSEO'
+import { useFadeIn } from '../hooks/useFadeIn'
 import styles from './Home.module.css'
 
 const PHOTOS = {
@@ -9,23 +9,8 @@ const PHOTOS = {
   running:   'https://themichaelcornell.com/wp-content/uploads/elementor/thumbs/17-q1tkx1w0zyv26tyrk9el3pe0lfaqcm7ghcpee20wsg.jpg',
 }
 
-function useFadeIn() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { el.classList.add(styles.visible); obs.disconnect() } },
-      { threshold: 0.08 }
-    )
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  return ref
-}
-
 function FI({ children, delay = 0, className = '' }) {
-  const ref = useFadeIn()
+  const ref = useFadeIn(styles.visible)
   return (
     <div ref={ref} className={`${styles.fi} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
@@ -34,9 +19,9 @@ function FI({ children, delay = 0, className = '' }) {
 }
 
 const tiers = [
-  { n: '01', title: 'Strategy Session',   price: 'From $497',     desc: '60-min call · Diagnosis & roadmap',            cta: 'Book a Session' },
-  { n: '02', title: '90-Day Accelerator', price: 'From $2,997',   desc: 'Full build · Weekly calls · 3 months',         cta: 'Apply Now',     featured: true },
-  { n: '03', title: 'Inner Circle',       price: 'From $997/mo',  desc: 'Monthly · Community · Ongoing access',         cta: 'Join' },
+  { n: '01', title: 'Strategy Session',   price: 'From $497',     desc: '60-min call · Diagnosis & roadmap',            cta: 'Book a Session', href: '/coaching#strategy' },
+  { n: '02', title: '90-Day Accelerator', price: 'From $2,997',   desc: 'Full build · Weekly calls · 3 months',         cta: 'Apply Now',      href: '/coaching#accelerator', featured: true },
+  { n: '03', title: 'Inner Circle',       price: 'From $997/mo',  desc: '12 seats · Waitlist applies · Monthly access', cta: 'Join Waitlist',  href: '/coaching#inner' },
 ]
 
 const testimonials = [
@@ -95,16 +80,19 @@ export default function Home() {
               Stop trading<br />time for money.
             </p>
             <p className={styles.heroBody}>
-              I help entrepreneurs build businesses that generate 7-figure revenues without requiring your constant presence — systems that run, scale, and fund the life you actually want.
+              Whether you're starting from zero or stuck at a revenue plateau, I help entrepreneurs build businesses that run, scale, and fund the life they actually want — without trading every hour of their day to do it.
             </p>
             <div className={styles.heroStats}>
-              {[['500+','Students coached'],['$2M+','Revenue generated'],['6','Courses'],['5+','Years']].map(([v, l]) => (
+              {[['500+','Students Coached'],['$2M+','Revenue Generated'],['6','Courses Published'],['5+','Years Teaching']].map(([v, l]) => (
                 <div key={l} className={styles.stat}>
                   <span className={styles.statVal}>{v}</span>
                   <span className={styles.statLbl}>{l}</span>
                 </div>
               ))}
             </div>
+            <span className={styles.heroStatsFootnote}>
+              Numbers tracked since 2019 · Updated 2026
+            </span>
             <div className={styles.heroActions}>
               <Link to="/coaching" className={styles.btnDark}>Work With Michael</Link>
               <Link to="/courses" className={styles.btnGhost}>Browse Courses →</Link>
@@ -143,10 +131,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── STATS STRIP ─── */}
+      {/* ─── NICHES STRIP ─── */}
       <div className={styles.strip}>
         <div className={styles.stripInner}>
-          {['500+ Students Coached', '$2M+ Student Revenue', '6 Courses Published', '5+ Years Teaching', 'Saint Petersburg, FL'].map((item, i) => (
+          <span className={styles.stripLabel}>Niches I&apos;ve coached across</span>
+          <span className={styles.stripDivider} aria-hidden="true" />
+          {['Diabetic Resell', 'Pallet Flipping', 'Amazon FBA', 'VA Operations', 'CRM Conversion', 'Online Service Biz', 'Resell Brokerage'].map((item, i) => (
             <span key={i} className={styles.stripItem}>{item}</span>
           ))}
         </div>
@@ -212,7 +202,7 @@ export default function Home() {
           <div className={styles.coachingMenu}>
             {tiers.map((t, i) => (
               <FI key={t.title} delay={i * 80}>
-                <Link to="/coaching" className={`${styles.menuRow} ${t.featured ? styles.menuRowFeatured : ''}`}>
+                <Link to={t.href} className={`${styles.menuRow} ${t.featured ? styles.menuRowFeatured : ''}`}>
                   <span className={styles.menuN}>{t.n}</span>
                   <span className={styles.menuTitle}>{t.title}</span>
                   <span className={styles.menuDesc}>{t.desc}</span>
@@ -286,8 +276,9 @@ export default function Home() {
         <img src={PHOTOS.running} alt="Michael Cornell running outdoors" loading="lazy" decoding="async" />
         <div className={styles.photoBreakOverlay}>
           <p className={styles.photoBreakText}>
-            "The business should fund the life. Not consume it."
+            "The business should fund the life.<br/>Not consume it."
           </p>
+          <span className={styles.photoBreakAttrib}>— Michael Cornell</span>
         </div>
       </div>
 
@@ -295,14 +286,14 @@ export default function Home() {
       <section className={styles.finalCta}>
         <div className="container">
           <FI className={styles.finalCtaInner}>
-            <span className={styles.finalEyebrow}>Ready to start?</span>
+            <span className={styles.finalEyebrow}>Limited Spots · 8–12 Active Clients</span>
             <h2 className={styles.finalH}>
               Build the business<br /><em>that sets you free.</em>
             </h2>
-            <p>Your next chapter starts with one conversation. Book a free discovery call.</p>
+            <p>One application. One call. A clear answer on whether we should work together.</p>
             <div className={styles.finalBtns}>
-              <Link to="/contact" className={styles.btnLight}>Book a Free Call ↗</Link>
-              <Link to="/coaching" className={styles.btnLightGhost}>View Coaching →</Link>
+              <Link to="/contact" className={styles.btnLight}>Apply for Coaching ↗</Link>
+              <Link to="/coaching" className={styles.btnLightGhost}>See All Tiers →</Link>
             </div>
           </FI>
         </div>

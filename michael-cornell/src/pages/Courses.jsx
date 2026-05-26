@@ -1,15 +1,10 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useSEO } from '../hooks/useSEO'
+import { useFadeIn } from '../hooks/useFadeIn'
 import styles from './Courses.module.css'
 
 function FadeIn({ children, delay = 0, className = '' }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current; if (!el) return
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add(styles.visible); obs.disconnect() } }, { threshold: 0.08 })
-    obs.observe(el); return () => obs.disconnect()
-  }, [])
+  const ref = useFadeIn(styles.visible)
   return <div ref={ref} className={`${styles.fadeIn} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
 }
 

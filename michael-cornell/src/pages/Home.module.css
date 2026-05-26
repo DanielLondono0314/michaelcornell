@@ -2,12 +2,13 @@
 .fi { opacity: 0; transform: translateY(20px); transition: opacity 0.75s ease, transform 0.75s ease; }
 .fi.visible { opacity: 1; transform: translateY(0); }
 
-/* ─── Shared buttons ─── */
+/* ─── Shared buttons (uses --fs-micro + --tracking-button) ─── */
 .btnDark {
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: var(--ink); color: var(--cream);
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.9rem 2rem;
+  font-size: var(--fs-micro); font-weight: 600;
+  letter-spacing: var(--tracking-button); text-transform: uppercase;
+  padding: 1rem 2.2rem;
   transition: background var(--transition); text-decoration: none;
 }
 .btnDark:hover { background: var(--ink-mid); color: var(--cream); }
@@ -15,8 +16,9 @@
 .btnGhost {
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: transparent; color: var(--ink-mid);
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
-  padding: 0.9rem 0;
+  font-size: var(--fs-micro); font-weight: 600;
+  letter-spacing: var(--tracking-button); text-transform: uppercase;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--rule);
   transition: color var(--transition), border-color var(--transition); text-decoration: none;
 }
@@ -99,6 +101,49 @@
   gap: 1.5rem;
 }
 
+/* ─── Hero choreography (one-time on load) ─── */
+.heroLeft > * {
+  animation: heroRise 0.8s ease forwards;
+  opacity: 0;
+}
+.heroLeft > *:nth-child(1) { animation-delay: 0.05s; }
+.heroLeft > *:nth-child(2) { animation-delay: 0.15s; }
+.heroLeft > *:nth-child(3) { animation-delay: 0.30s; }
+.heroLeft > *:nth-child(4) { animation-delay: 0.45s; }
+
+.heroRight {
+  animation: heroFade 1s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.heroName {
+  animation: heroNameRise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(1.2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFade {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes heroNameRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroLeft > *,
+  .heroRight,
+  .heroName {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .heroIntro {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 5vw, 4.2rem);
@@ -147,6 +192,16 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-light);
+}
+
+.heroStatsFootnote {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-top: -0.5rem;
 }
 
 .heroActions {
@@ -261,6 +316,25 @@
   gap: 0;
 }
 
+.stripLabel {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold-light);
+  flex-shrink: 0;
+  padding-right: 1.5rem;
+}
+
+.stripDivider {
+  display: inline-block;
+  width: 1px;
+  height: 0.8rem;
+  background: rgba(247, 245, 240, 0.25);
+  flex-shrink: 0;
+  margin-right: 1.5rem;
+}
+
 .stripItem {
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -268,11 +342,14 @@
   text-transform: uppercase;
   color: rgba(247, 245, 240, 0.8);
   flex-shrink: 0;
-  padding: 0 2rem;
-  border-right: 1px solid rgba(247, 245, 240, 0.2);
+  padding: 0 1.25rem;
+  position: relative;
 }
-.stripItem:first-child { padding-left: 0; }
-.stripItem:last-child { border-right: none; }
+.stripItem:not(:last-child)::after {
+  content: '·';
+  margin-left: 1.25rem;
+  color: rgba(247, 245, 240, 0.4);
+}
 
 /* ─── STORY ─── */
 .story { background: var(--cream); padding: 0; }
@@ -313,7 +390,7 @@
   font-size: clamp(2.5rem, 4vw, 4rem);
   margin-top: 1rem;
 }
-.storyH em { font-style: italic; color: var(--ink-mid); }
+.storyH em { font-style: italic; font-weight: 600; color: var(--ink); }
 
 .storyLead {
   font-family: var(--font-display);
@@ -332,7 +409,7 @@
   flex-direction: column;
   gap: 1rem;
 }
-.coachingHeader h2 em { font-style: italic; color: var(--ink-mid); }
+.coachingHeader h2 em { font-style: italic; font-weight: 600; color: var(--ink); }
 .coachingHeader h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
 
 .coachingMenu {
@@ -344,15 +421,15 @@
   grid-template-columns: 3rem 1fr 1.5fr 1fr 2rem;
   align-items: center;
   gap: 2rem;
-  padding: 1.75rem 0;
+  padding: 1.75rem 1rem;
   border-bottom: 1px solid var(--rule);
   text-decoration: none;
-  transition: background var(--transition), padding-left var(--transition);
+  transition: background var(--transition), transform var(--transition);
 }
 
 .menuRow:hover {
   background: var(--cream);
-  padding-left: 1rem;
+  transform: translateX(0.5rem);
 }
 
 .menuRowFeatured { background: var(--cream-dark); }
@@ -497,7 +574,7 @@
 }
 
 .coursesLeft h2 { font-size: clamp(2.5rem, 4vw, 4rem); }
-.coursesLeft h2 em { font-style: italic; color: var(--ink-mid); }
+.coursesLeft h2 em { font-style: italic; font-weight: 600; color: var(--ink); }
 
 .coursesRight {
   padding: 7rem 3rem 7rem 5rem;
@@ -545,19 +622,32 @@
 .photoBreakOverlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.45);
+  background: rgba(10, 10, 10, 0.5);
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
   padding: 3.5rem;
+  gap: 1.2rem;
 }
 
 .photoBreakText {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
   font-style: italic;
+  font-weight: 400;
   color: var(--cream);
-  max-width: 600px;
-  line-height: 1.3;
+  max-width: 720px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.photoBreakAttrib {
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold-light);
 }
 
 /* ─── FINAL CTA ─── */
@@ -625,7 +715,7 @@
 
 .painHeader { margin-bottom: 4rem; }
 .painH { font-size: clamp(2.2rem, 3.5vw, 3.5rem); }
-.painH em { font-style: italic; color: var(--ink-mid); }
+.painH em { font-style: italic; font-weight: 600; color: var(--ink); }
 
 .painGrid {
   display: grid;

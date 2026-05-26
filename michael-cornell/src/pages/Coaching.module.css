@@ -4,16 +4,18 @@
 .btnDark {
   display: inline-flex; align-items: center; gap: 0.5rem;
   background: var(--ink); color: var(--cream);
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.9rem 2rem; transition: background var(--transition); text-decoration: none;
+  font-size: var(--fs-micro); font-weight: 600;
+  letter-spacing: var(--tracking-button); text-transform: uppercase;
+  padding: 1rem 2.2rem; transition: background var(--transition); text-decoration: none;
 }
 .btnDark:hover { background: var(--ink-mid); color: var(--cream); }
 
 .btnOutline {
   display: inline-flex; align-items: center;
   background: transparent; color: var(--ink);
-  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em;
-  padding: 0.9rem 0; border-bottom: 1px solid var(--ink);
+  font-size: var(--fs-micro); font-weight: 600;
+  letter-spacing: var(--tracking-button); text-transform: uppercase;
+  padding: 1rem 0; border-bottom: 1px solid var(--ink);
   transition: color var(--transition); text-decoration: none;
 }
 .btnOutline:hover { color: var(--ink-mid); }
@@ -37,13 +39,34 @@
 .tierList { display: flex; flex-direction: column; }
 
 .tier {
+  position: relative;
   border-bottom: 1px solid var(--rule);
   transition: background var(--transition);
+  scroll-margin-top: 6rem;
 }
 .tier:first-child { border-top: 1px solid var(--rule); }
 .tier:hover { background: var(--cream); }
-.tierFeatured { background: var(--cream-dark) !important; }
+.tierFeatured {
+  background: var(--cream-dark) !important;
+  border-left: 2px solid var(--gold);
+}
 .tierFeatured:hover { background: var(--rule-light) !important; }
+
+.tierBadge {
+  position: absolute;
+  top: 1.5rem;
+  right: 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: var(--cream);
+  z-index: 2;
+}
 
 .tierHeader {
   display: grid;

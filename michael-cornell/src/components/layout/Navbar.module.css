@@ -91,16 +91,18 @@
   position: absolute;
   bottom: -3px;
   left: 0;
-  width: 0;
+  right: 0;
   height: 1px;
   background: var(--ink);
-  transition: width var(--transition);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition);
 }
 
 .link:hover,
 .link.active { color: var(--ink); }
 .link:hover::after,
-.link.active::after { width: 100%; }
+.link.active::after { transform: scaleX(1); }
 
 .cta {
   font-size: 0.7rem;

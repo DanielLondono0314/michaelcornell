@@ -1,20 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSEO } from '../hooks/useSEO'
+import { useFadeIn } from '../hooks/useFadeIn'
 import styles from './Coaching.module.css'
 
 function FadeIn({ children, delay = 0, className = '' }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current; if (!el) return
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add(styles.visible); obs.disconnect() } }, { threshold: 0.08 })
-    obs.observe(el); return () => obs.disconnect()
-  }, [])
+  const ref = useFadeIn(styles.visible)
   return <div ref={ref} className={`${styles.fadeIn} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
 }
 
 const tiers = [
   {
+    id: 'strategy',
     n: '01', title: 'Strategy Session', subtitle: 'Clarity in one call',
     price: 'From $497', duration: '60 minutes', featured: false,
     desc: "One focused call that cuts through the noise. We diagnose your situation, map your highest-leverage opportunities, and hand you a clear 30-day roadmap you can execute the day after our call.",
@@ -23,6 +20,7 @@ const tiers = [
     cta: 'Book a Strategy Session',
   },
   {
+    id: 'accelerator',
     n: '02', title: '90-Day Accelerator', subtitle: 'Complete transformation',
     price: 'From $2,997', duration: '3 months', featured: true,
     desc: "The full build. We construct your business system from the ground up — product, operations, VA management, sales, and scale — with weekly 1-on-1 calls and direct access throughout the entire 90 days.",
@@ -31,12 +29,13 @@ const tiers = [
     cta: 'Apply for the Accelerator',
   },
   {
-    n: '03', title: 'Inner Circle', subtitle: 'Ongoing accountability',
+    id: 'inner',
+    n: '03', title: 'Inner Circle', subtitle: '12 seats · Waitlist applies',
     price: 'From $997/mo', duration: 'Monthly rolling', featured: false,
-    desc: "Monthly access to Michael and a curated group of high-performing entrepreneurs. Stay accountable, get answers fast, and stay surrounded by people who are actually executing.",
-    includes: ['Monthly group strategy call', '2x 1-on-1 calls per month', 'Private community access', 'Full course library', 'Priority email support', 'Quarterly reviews'],
+    desc: "Monthly access to Michael and a curated group of high-performing entrepreneurs. Capped at 12 active members at a time — when a seat opens, the waitlist gets first right of refusal. Stay accountable, get answers fast, and stay surrounded by people who are actually executing.",
+    includes: ['Monthly group strategy call', '2× 1-on-1 calls per month', 'Private community access', 'Full course library', 'Priority email support', 'Quarterly reviews'],
     idealFor: "You have momentum but need ongoing accountability, strategy, and a high-level peer network.",
-    cta: 'Join the Inner Circle',
+    cta: 'Join the Waitlist',
   },
 ]
 
@@ -126,7 +125,8 @@ export default function Coaching() {
           <div className={styles.tierList}>
             {tiers.map((tier, i) => (
               <FadeIn key={tier.title} delay={i * 80}>
-                <div className={`${styles.tier} ${tier.featured ? styles.tierFeatured : ''}`}>
+                <article id={tier.id} className={`${styles.tier} ${tier.featured ? styles.tierFeatured : ''}`}>
+                  {tier.featured && <span className={styles.tierBadge}>Most booked</span>}
                   <div className={styles.tierHeader}>
                     <span className={styles.tierNum}>{tier.n}</span>
                     <div className={styles.tierTitles}>
@@ -150,7 +150,7 @@ export default function Coaching() {
                       <Link to="/contact" className={styles.btnDark}>{tier.cta} →</Link>
                     </div>
                   </div>
-                </div>
+                </article>
               </FadeIn>
             ))}
           </div>
